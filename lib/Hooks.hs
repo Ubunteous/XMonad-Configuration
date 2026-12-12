@@ -10,7 +10,7 @@ import XMonad.Actions.UpdatePointer (updatePointer)
 
 import XMonad.Hooks.FadeWindows (fadeWindowsLogHook, fadeWindowsEventHook, transparency, isUnfocused, opaque)
 -- import XMonad.Hooks.MoreManageHelpers -- does not exist in
-   
+
 -- import XMonad.Util.WindowPropertiesRE ((~?)) -- regular expressions
 
 import XMonad.Actions.CycleWS (shiftToNext, nextWS, moveTo, Direction1D(Next), emptyWS, findWorkspace, emptyWS, shiftTo)
@@ -39,7 +39,7 @@ myManageHook = composeOne
     -- title =? "WaitingForKey" -?> doIgnore -- window needed but placed in corner
     -- className =? "" -?> doIgnore -- reaper which key (avoid/reduce glitch)
     title ^? "KeySequenceListener" -?> doIgnore  -- reaper which key (avoid mouse move to corner)
-    -- , title =? "Matching shortcuts" -?> doFloat                      
+    -- , title =? "Matching shortcuts" -?> doFloat
     , title =? "Key Sequences" -?> doSink
 
     , className =? "Evince" -?> doF W.focusDown <+> doF W.swapDown
@@ -53,7 +53,7 @@ myManageHook = composeOne
     -- , title ~? "*" -?> doIgnore -- regexp
 
     -- reaper scripts using ReaImGUI (considered as dialog)
-    , title =?? ["Pie XYZ 3000 Setup", "PIE 3000", "My Visual Plugin Browser"] -?> doSink
+    , title =?? ["Pie XYZ 3000 Setup", "My Visual Plugin Browser"] -?> doFloat
 
     , isDialog -?> doCenterFloat -- prevent floating dialog from appearing below window
     -- , className ~? ".*" -?> doIgnore
