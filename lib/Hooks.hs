@@ -52,19 +52,22 @@ myManageHook = composeOne
     , title =? "" <&&> className =? "yabridge-host.exe" -?> doIgnore
     -- , title ~? "*" -?> doIgnore -- regexp
 
+    -- reaper scripts using ReaImGUI (considered as dialog)
+    , title =?? ["Pie XYZ 3000 Setup", "PIE 3000", "My Visual Plugin Browser"] -?> doSink
+
     , isDialog -?> doCenterFloat -- prevent floating dialog from appearing below window
     -- , className ~? ".*" -?> doIgnore
     -- , isDialog --> doF W.shiftMaster <+> doF W.swapDown
-      
+
     -- use this with xprop to test problematic windows
     -- , return True -?> doIgnore
     -- , return True -?> doCenterFloat
-                  
-    , className =?? ["Gimp-2.10", "Gkbd-keyboard-display" 
+
+    , className =?? ["Gimp-2.10", "Gkbd-keyboard-display"
                     , "confirm", "file_progress", "download", "error"
                     , "Text-input", "Save-preset"] -?> doCenterFloat -- last two are u-he popups
-               
-    -- vst/midi reaper pop ups 
+
+    -- vst/midi reaper pop ups
     , className =? "REAPER" <&&> title =?? ["Edit MIDI", "Routing Matrix", "Actions", "Browse packages", "REAPER Preferences"] <||> title ^? "FX" -?> doSink <+> doF W.swapDown
     , className =? "REAPER" <&&> title ^?? ["VST", "JS"] -?> doSink <+> doShiftX nextEmptyWS -- detached fx
     -- , className =? "REAPER" <&&> title ^? "Toolbar" -?> doFloat
