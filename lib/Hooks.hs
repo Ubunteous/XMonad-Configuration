@@ -53,7 +53,7 @@ myManageHook = composeOne
     -- , title ~? "*" -?> doIgnore -- regexp
 
     -- reaper scripts using ReaImGUI (considered as dialog)
-    , title =?? ["Pie XYZ 3000 Setup", "My Visual Plugin Browser"] -?> doSink
+    , title =?? ["Pie XYZ 3000 Setup", "Plugin Browser"] -?> doSink
 
     , isDialog -?> doCenterFloat -- prevent floating dialog from appearing below window
     -- , className ~? ".*" -?> doIgnore
